@@ -31,3 +31,8 @@
 h1, h2, h3, .faq-question span {
     text-wrap: balance;
 }
+
+/* Улучшает прокрутку к якорям, оставляя отступ сверху */
+html {
+    scroll-padding-top: 20px;
+}
