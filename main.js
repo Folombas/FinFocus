@@ -1,0 +1,1 @@
+// FAQ logic optimized
