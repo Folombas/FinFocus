@@ -13,3 +13,9 @@
 ::-webkit-scrollbar-track { background: var(--background); }
 ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 5px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--blue); }
+
+/* Refactored: компактные отступы для FAQ */
+.faq-compact {
+    margin-top: 0;
+    padding-top: 20px;
+}
