@@ -21,3 +21,7 @@ function formatNumber(num) {
 }
 
 })();
+// Утилита вынесена в глобальную область внутри IIFE
+function formatNumber(num) {
+    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
