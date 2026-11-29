@@ -26,3 +26,8 @@
     outline-offset: 4px;
     border-radius: 4px;
 }
+
+/* Modern typography: balance heading wraps */
+h1, h2, h3, .faq-question span {
+    text-wrap: balance;
+}
