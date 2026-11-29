@@ -19,3 +19,10 @@
     margin-top: 0;
     padding-top: 20px;
 }
+
+/* A11y: Global focus visible styles */
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 4px;
+    border-radius: 4px;
+}
