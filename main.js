@@ -1,3 +1,4 @@
+(function() {
 // FAQ logic optimized
 // 7. Кнопка "Наверх"
 function initBackToTop() {
@@ -18,3 +19,5 @@ document.addEventListener('DOMContentLoaded', initBackToTop);
 function formatNumber(num) {
     return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
+
+})();
