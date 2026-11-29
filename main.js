@@ -13,3 +13,8 @@ function initBackToTop() {
     btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 document.addEventListener('DOMContentLoaded', initBackToTop);
+
+// Глобальная утилита для форматирования чисел с пробелами (например, 108 000)
+function formatNumber(num) {
+    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+}
