@@ -14,3 +14,9 @@
 
 ## 🚀 Запуск
 Проект размещен на GitHub Pages: [https://folombas.github.io/FinFocus/](https://folombas.github.io/FinFocus/)
+
+## 🛠️ Технологический стек
+- **HTML5**: Семантическая верстка, доступность (a11y).
+- **CSS3**: Кастомные свойства (переменные), Grid, Flexbox, анимации, `text-wrap: balance`.
+- **Vanilla JS (ES6+)**: Модульный подход (IIFE), IntersectionObserver, делегирование событий, работа с DOM.
+- **GitHub Pages**: Бесплатный хостинг и автоматический деплой.
