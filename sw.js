@@ -31,7 +31,8 @@ var PAGES = [
     'streaming-law.html', 'streaming-platforms.html', 'bicycle.html', 'app.html',
     'search.html', 'articles/index.html', 'articles/start.html',
     'articles/bezdenezhe.html', 'articles/inflyaciya.html', 'articles/github-pages.html',
-    'data/search-index.json'
+    'data/search-index.json',
+    'cel.html', 'vklad.html', '52-nedeli.html', 'glossary.html', 'checklist.html', '404.html'
 ];
 
 
