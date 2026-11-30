@@ -1,0 +1,4 @@
+/* Чек-лист финбезопасности */
+.cl-item { display: block; padding: 10px 0; border-bottom: 1px solid rgba(128,128,128,.2); cursor: pointer; }
+.cl-item input { margin-right: 10px; transform: scale(1.3); }
+#clBar { min-height: 24px; border-radius: 12px; background: rgba(128,128,128,.2); color: #fff; text-align: center; font-weight: 600; line-height: 24px; background-image: linear-gradient(90deg, #1f6feb, #1f6feb); background-repeat: no-repeat; background-size: 0% 100%; transition: background-size .3s; }
