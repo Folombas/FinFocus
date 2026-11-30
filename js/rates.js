@@ -14,9 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
         base = new URL('../', sc.src).pathname;
     }
 
-    function fmtNum(num) {
-        return Math.round(num).toLocaleString('ru-RU');
-    }
+    var FF = /** @type {any} */ (window).FF || { fmtMoney: function (n) { return String(Math.round(n)); } };
 
     fetch(base + 'data/rates.json').then(function (r) {
         if (!r.ok) throw new Error('no rates file');
@@ -24,9 +22,9 @@ document.addEventListener('DOMContentLoaded', function () {
     }).then(function (d) {
         var date = d && d.date ? new Date(d.date) : null;
         var days = date ? Math.max(0, Math.round((Date.now() - date.getTime()) / 86400000)) : null;
-        var line = 'USD ' + (d.usd ? fmtNum(d.usd.value) + ' ₽' : 'н/д')
-            + ' · EUR ' + (d.eur ? fmtNum(d.eur.value) + ' ₽' : 'н/д')
-            + ' · CNY ' + (d.cny ? fmtNum(d.cny.value) + ' ₽' : 'н/д');
+        var line = 'USD ' + (d.usd ? FF.fmtMoney(d.usd.value) + ' ₽' : 'н/д')
+            + ' · EUR ' + (d.eur ? FF.fmtMoney(d.eur.value) + ' ₽' : 'н/д')
+            + ' · CNY ' + (d.cny ? FF.fmtMoney(d.cny.value) + ' ₽' : 'н/д');
         var when = date ? date.toLocaleDateString('ru-RU') : '';
         var stale = when
             ? (days !== null && days > 3 ? ' (данные от ' + when + ', ' + days + ' дн. назад)' : ' (данные от ' + when + ')')
