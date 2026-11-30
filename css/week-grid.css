@@ -1,0 +1,4 @@
+/* Копилка 52 недель: сетка недель */
+.week-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px; margin: 16px 0; }
+.week-cell { padding: 10px 4px; text-align: center; border-radius: 10px; border: 1px solid rgba(128,128,128,.35); background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.week-cell.week-done { background: #1f6feb; color: #fff; border-color: #1f6feb; }
