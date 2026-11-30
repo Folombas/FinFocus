@@ -16,6 +16,8 @@
   ],
   "shortcuts": [
     { "name": "Поиск по сайту", "url": "search.html" },
-    { "name": "Тренажёр бюджета", "url": "app.html" }
+    { "name": "Тренажёр бюджета", "url": "app.html" },
+    { "name": "Калькулятор цели", "url": "cel.html" },
+    { "name": "Чек-лист безопасности", "url": "checklist.html" }
   ]
 }
