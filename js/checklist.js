@@ -54,6 +54,7 @@ function render() {
     var pct = Math.round(n / ITEMS.length * 100);
     bar.setAttribute('aria-valuenow', String(pct));
     bar.textContent = pct + '%';
+    bar.style.backgroundSize = pct + '% 100%';
     if (pct === 100) status.textContent = 'Все 12 пунктов: финансовая безопасность на базовом уровне собрана.';
     else status.textContent = 'Готово ' + n + ' из 12. Следующий пункт: ' + (ITEMS.find(function (it, i) { return done.indexOf(i) === -1; }) || ['', ''])[0] + '.';
 }
