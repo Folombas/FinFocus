@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0e1118">
+    <meta name="description" content="Сколько откладывать каждый месяц, чтобы собрать цель: подушка, отпуск, первый взнос. С учётом процентов по вкладу и обратным расчётом срока.">
+    <link rel="canonical" href="https://folombas.github.io/FinFocus/cel.html">
+    <meta name="theme-color" content="#0e1118">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta property="og:title" content="Калькулятор финансовой цели — FinFocus">
+    <meta property="og:type" content="website">
+    <script src="js/theme.js"></script>
+    <script src="js/menu.js" defer></script>
+    <script src="js/effects.js" defer></script>
+    <title>Калькулятор финансовой цели — FinFocus</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/modern.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Калькулятор финансовой цели",
+      "url": "https://folombas.github.io/FinFocus/cel.html",
+      "description": "Расчёт ежемесячного взноса под финансовую цель с учётом процентов по вкладу.",
+      "inLanguage": "ru-RU",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "RUB"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://folombas.github.io/FinFocus/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Калькулятор финансовой цели",
+          "item": "https://folombas.github.io/FinFocus/cel.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+    <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+
+    <nav class="site-nav" aria-label="Навигация по FinFocus">
+        <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="side-menu"><span></span><span></span><span></span></button>
+        <div class="site-nav-links">
+            <a href="index.html">🏠 Главная</a>
+            <a href="budget.html">📊 Бюджет</a>
+            <a href="savings.html">🎯 Накопления</a>
+            <a href="discounts.html">🏷️ Скидки</a>
+            <a href="finlit.html">🎓 Финграмотность</a>
+            <a href="articles/index.html">📚 Финбаза</a>
+            <a href="habits.html">🧠 Привычки</a>
+            <a href="loans.html">💳 Кредиты</a>
+            <a href="vyhod.html">🕳️ Выход из ямы</a>
+            <a href="health.html">🩺 Здоровье</a>
+            <a href="streaming.html">🎥 Стриминг</a>
+            <a href="bicycle.html">🚲 Велосипед</a>
+            <a href="app.html">🕹️ Тренажёр</a>
+            <a href="search.html">🔍 Поиск</a>
+        </div>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Переключить тему">
+            <span class="tt-icon tt-sun">☀️</span><span class="tt-icon tt-moon">🌙</span>
+        </button>
+    </nav>
+
+    <header>
+        <a href="index.html" class="back-link">← На главную</a>
+        <h1>🎯 Калькулятор финансовой цели</h1>
+        <p>Две задачи в одну сторону: сколько откладывать под цель и когда цель соберётся при твоём взносе. Проценты по накопительному счёту учитываются.</p>
+    </header>
+
+    <main class="content" id="main-content">
+        <section class="interactive-block">
+            <h2>Сколько откладывать каждый месяц</h2>
+            <p><label>Сумма цели, ₽<br><input type="number" id="celTarget" min="0" step="1000" value="300000"></label></p>
+            <p><label>Срок, месяцев<br><input type="number" id="celMonths" min="1" max="600" value="24"></label></p>
+            <p><label>Ставка накоплений, % в год (вклад или накопительный счёт)<br><input type="number" id="celRate" min="0" max="200" step="0.5" value="16"></label></p>
+            <p><button type="button" id="celCalc">Рассчитать взнос</button></p>
+            <p class="quiz-score" id="celOut" role="status" aria-live="polite"></p>
+        </section>
+        <section class="interactive-block">
+            <h2>Обратная задача: сколько накопится</h2>
+            <p><label>Могу откладывать в месяц, ₽<br><input type="number" id="celPay" min="0" step="500" value="10000"></label></p>
+            <p><button type="button" id="celRev">Посчитать, что накопится</button></p>
+            <p class="quiz-score" id="celRevOut" role="status" aria-live="polite"></p>
+        </section>
+        <section class="interactive-block">
+            <h2>Как это считается</h2>
+            <p>Взносы идут на счёт с ежемесячной капитализацией: проценты начисляются на всё, что уже накоплено, поэтому итог растёт чуть быстрее, чем просто сумма взносов. Ставка 0% означает «копим под матрасом».</p>
+        </section>
+    </main>
+
+    <footer>
+        <nav class="footer-map" aria-label="Карта сайта">
+        <a href="index.html">🏠 Главная</a>
+        <a href="budget.html">📊 Бюджет</a>
+        <a href="savings.html">🎯 Накопления</a>
+        <a href="discounts.html">🏷️ Скидки</a>
+        <a href="finlit.html">🎓 Финграмотность</a>
+        <a href="articles/index.html">📚 Финбаза</a>
+        <a href="habits.html">🧠 Привычки</a>
+        <a href="loans.html">💳 Кредиты</a>
+        <a href="vyhod.html">🕳️ Выход из ямы</a>
+        <a href="health.html">🩺 Здоровье</a>
+        <a href="streaming.html">🎥 Стриминг</a>
+        <a href="bicycle.html">🚲 Велосипед</a>
+        <a href="app.html">🕹️ Тренажёр</a>
+        <a href="search.html">🔍 Поиск</a>
+        </nav>
+        <p>FinFocus © <span id="year"></span> — проект о деньгах для людей, а не для инвесторов.</p>
+        <p class="footer-meta">© 2026 FinFocus · Сделано с ❤️ и правилом 50/30/20</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/goal-calc.js" defer></script>
+    <div class="drawer-backdrop" data-drawer-close></div>
+    <aside class="drawer" id="side-menu" aria-label="Меню FinFocus" aria-hidden="true">
+        <div class="drawer-head">
+            <span class="drawer-logo">FinFocus</span>
+            <button class="drawer-close" type="button" aria-label="Закрыть меню" data-drawer-close>✕</button>
+        </div>
+        <nav class="drawer-nav" aria-label="Разделы">
+            <a href="index.html">🏠 Главная</a>
+            <a href="budget.html">📊 Бюджет</a>
+            <a href="savings.html">🎯 Накопления</a>
+            <a href="discounts.html">🏷️ Скидки</a>
+            <a href="finlit.html">🎓 Финграмотность</a>
+            <a href="articles/index.html">📚 Финбаза</a>
+            <a href="habits.html">🧠 Привычки</a>
+            <a href="loans.html">💳 Кредиты</a>
+            <a href="vyhod.html">🕳️ Выход из ямы</a>
+            <a href="health.html">🩺 Здоровье</a>
+            <a href="streaming.html">🎥 Стриминг</a>
+            <a href="bicycle.html">🚲 Велосипед</a>
+            <a href="app.html">🕹️ Тренажёр</a>
+            <a href="search.html">🔍 Поиск</a>
+        </nav>
+        <div class="drawer-foot">
+            <p>💡 Тему меняет кнопка ☀️/🌙 в верхней панели</p>
+        </div>
+    </aside>
+
+    <script src="js/net-status.js" defer></script>
+    <script src="js/pwa-install.js" defer></script>
+    <script src="js/print.js" defer></script>
+</body>
+</html>
