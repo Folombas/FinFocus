@@ -74,7 +74,16 @@
         <p>Инфляция, подушка безопасности и главные ошибки — простыми словами, без заумных терминов.</p>
     
 
-    <p class="quiz-score" id="ratesBox" role="status">💱 Курсы ЦБ загружаются…</p></header>
+    <p class="quiz-score" id="ratesBox" role="status">💱 Курсы ЦБ загружаются…</p>
+        <section class="interactive-block">
+            <h2>💱 Конвертер валют</h2>
+            <p>Курсы из data/rates.json (обновляются по расписанию из публичного фида ЦБ).</p>
+            <p><label>Сумма<br><input type="number" id="cvAmount" min="0" step="10" value="1000"></label>
+            <label>Валюта<br>
+            <select id="cvCur"><option value="usd">USD (доллар)</option><option value="eur">EUR (евро)</option><option value="cny">CNY (юань)</option></select></label>
+            <select id="cvDir"><option value="toRub">→ в рубли</option><option value="fromRub">→ из рублей</option></select></p>
+            <p class="quiz-score" id="cvOut" role="status" aria-live="polite"></p>
+        </section></header>
 
     <main class="content" id="main-content">
 
@@ -389,6 +398,8 @@
     </footer>
 
     <script src="js/rates.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/converter.js" defer></script>
     <script src="js/main.js"></script>
     <!-- Боковое меню -->
     <div class="drawer-backdrop" data-drawer-close></div>
