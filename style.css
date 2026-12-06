@@ -78,3 +78,10 @@ html {
 .content li {
     margin-bottom: 0.5rem;
 }
+
+/* A11y: Явный фокус для клавиатуры */
+a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
