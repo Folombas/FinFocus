@@ -95,3 +95,18 @@ html, body {
     z-index: 99999 !important;
     flex-shrink: 0;
 }
+
+/* ==========================================================================
+   Scroll Progress Bar (Индикатор чтения)
+   ========================================================================== */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--md-sys-color-primary), #D0BCFF, #FF8A65);
+    z-index: 10000;
+    transition: width 0.1s ease-out;
+    box-shadow: 0 0 10px var(--md-sys-color-primary);
+}
