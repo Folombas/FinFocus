@@ -111,3 +111,153 @@ footer {
     color: var(--md-sys-color-on-surface-variant);
     margin-bottom: 16px;
 }
+
+/* ==========================================================================
+   M3 Components
+   ========================================================================== */
+
+/* 1. Interactive Blocks (Секции) */
+.interactive-block {
+    margin-bottom: 40px;
+}
+
+/* 2. Callouts (Выделенные блоки) */
+.callout {
+    background: var(--md-sys-color-surface-container);
+    border-left: 4px solid var(--md-sys-color-primary);
+    padding: 16px 24px;
+    border-radius: 0 var(--md-shape-corner-medium) var(--md-shape-corner-medium) 0;
+    margin: 24px 0;
+    color: var(--md-sys-color-on-surface);
+}
+.callout strong { color: var(--md-sys-color-primary); }
+.callout-blue { border-left-color: #A8C7FA; }
+.callout-blue strong { color: #A8C7FA; }
+.callout-green { border-left-color: #6DD58C; }
+.callout-green strong { color: #6DD58C; }
+.callout-red { border-left-color: var(--md-sys-color-error); }
+.callout-red strong { color: var(--md-sys-color-error); }
+
+/* 3. Кастомный Чек-лист (M3 Checkbox) */
+.custom-checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+.check-item {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 16px;
+    background: var(--md-sys-color-surface-container);
+    border-radius: var(--md-shape-corner-medium);
+    transition: background 0.2s;
+}
+.check-item:hover {
+    background: var(--md-sys-color-surface-container-high);
+}
+.check-item input {
+    display: none; /* Скрываем стандартный чекбокс */
+}
+.check-box {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--md-sys-color-outline);
+    border-radius: 4px;
+    margin-right: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+.check-item input:checked + .check-box {
+    background: var(--md-sys-color-primary);
+    border-color: var(--md-sys-color-primary);
+}
+.check-item input:checked + .check-box::after {
+    content: '✓';
+    color: var(--md-sys-color-on-primary);
+    font-weight: bold;
+    font-size: 14px;
+}
+.check-text {
+    color: var(--md-sys-color-on-surface);
+    font-size: 1.05rem;
+}
+.check-item input:checked ~ .check-text {
+    color: var(--md-sys-color-on-surface-variant);
+    text-decoration: line-through;
+}
+
+/* 4. FAQ Аккордеон (M3 List) */
+.faq-section {
+    margin-top: 60px;
+}
+.faq-title {
+    font-size: 2rem;
+    margin-bottom: 24px;
+}
+.faq-item {
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+.faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border: none;
+    padding: 20px 0;
+    text-align: left;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--md-sys-color-on-surface);
+    cursor: pointer;
+    transition: color 0.2s;
+}
+.faq-question:hover { color: var(--md-sys-color-primary); }
+
+/* Иконка плюс/минус */
+.faq-icon {
+    position: relative;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+.faq-icon::before, .faq-icon::after {
+    content: '';
+    position: absolute;
+    background-color: var(--md-sys-color-primary);
+    transition: transform 0.3s ease;
+}
+.faq-icon::before { top: 50%; left: 0; width: 100%; height: 2px; transform: translateY(-50%); }
+.faq-icon::after { top: 0; left: 50%; width: 2px; height: 100%; transform: translateX(-50%); }
+
+/* Поворот иконки при открытии */
+.faq-item.active .faq-icon::after { transform: translateX(-50%) rotate(90deg); opacity: 0; }
+.faq-item.active .faq-icon::before { transform: translateY(-50%) rotate(180deg); }
+
+/* Скрытый ответ */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+}
+.faq-item.active .faq-answer {
+    opacity: 1;
+}
+.faq-answer-content {
+    padding-bottom: 24px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 1rem;
+}
+
+/* Адаптив для мобильных */
+@media (max-width: 600px) {
+    header h1 { font-size: 2rem; }
+    .content h2 { font-size: 1.5rem; }
+    .faq-question { font-size: 1rem; }
+}
