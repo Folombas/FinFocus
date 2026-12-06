@@ -142,3 +142,4 @@ footer {
 .faq-item.active .faq-answer { opacity: 1; }
 .faq-answer-content { padding-bottom: 24px; color: var(--md-sys-color-on-surface-variant); font-size: 1rem; }
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+h1, h2, h3 { text-wrap: balance; }
