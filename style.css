@@ -203,3 +203,39 @@ h1, h2, h3 { text-wrap: balance; }
     transform: scale(1.1);
     background: var(--md-sys-color-primary-container);
 }
+
+/* ==========================================================================
+   Mobile Optimization & Touch Targets
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* Отключаем горизонтальный скролл */
+    html, body { overflow-x: hidden; }
+    
+    /* Увеличиваем размер кликабельных зон (Min 44x44px) */
+    button, a, .card, .faq-question, .check-item {
+        min-height: 44px;
+        touch-action: manipulation; /* Убирает задержку 300мс при клике */
+    }
+    
+    /* Адаптируем отступы */
+    .content, header, footer, .grid, main {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    
+    /* Сетки карточек в одну колонку */
+    .grid, .m3-card-grid, .budget-rule-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Заголовки и шрифты */
+    header h1 { font-size: clamp(2rem, 8vw, 2.5rem); }
+    h2 { font-size: clamp(1.5rem, 6vw, 1.8rem); }
+    
+    /* Улучшаем вид навигации */
+    .header-top-bar { flex-direction: column; align-items: flex-start; }
+    .toc-top { flex-direction: row; flex-wrap: wrap; }
+    
+    /* Кнопка Наверх не перекрывает контент */
+    .back-to-top { bottom: 16px; right: 16px; }
+}
