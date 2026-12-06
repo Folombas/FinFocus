@@ -64,3 +64,17 @@ html {
         padding: 6px 12px;
     }
 }
+
+/* Typography Polish: Улучшенная читаемость статей */
+.content p, .content ul {
+    line-height: 1.75;
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin-bottom: 1.2rem;
+}
+.content ul {
+    padding-left: 1.5rem;
+}
+.content li {
+    margin-bottom: 0.5rem;
+}
