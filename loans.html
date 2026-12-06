@@ -31,18 +31,13 @@
     <link rel="stylesheet" href="style.css?v=2">
 
     <link rel="stylesheet" href="theme.css?v=3">
-    <script>
-        (function() {
-            const savedTheme = localStorage.getItem('theme');
-            const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-            const theme = savedTheme || (systemPrefersLight ? 'light' : 'dark');
-            document.documentElement.setAttribute('data-theme', theme);
-        })();
-    </script>
+    
 </head>
 <body>
     <div id="scroll-progress"></div>
-    <button id="theme-toggle" class="theme-toggle-btn" onclick="window.toggleTheme()" aria-label="Сменить тему" title="Сменить тему">🌙</button>
+    <button id="theme-toggle" class="theme-toggle-btn" aria-label="Сменить тему">🌙</button>
+    
+    
     
     
     
@@ -370,5 +365,6 @@
     <script src="js/net-status.js" defer></script>
     <script src="js/pwa-install.js" defer></script>
     <script src="js/print.js" defer></script>
+    <script src="theme.js"></script>
 </body>
 </html>
