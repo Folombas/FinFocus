@@ -1,106 +1,113 @@
-/* mobile padding fix */
-/* unified border-radius */
-.back-to-top {
-    position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px;
-    border-radius: 50%; background: var(--blue); color: white; border: none;
-    font-size: 24px; cursor: pointer; opacity: 0; visibility: hidden;
-    transition: all 0.3s ease; z-index: 1000;
-    box-shadow: 0 4px 12px rgba(110, 168, 255, 0.4);
-}
-.back-to-top.visible { opacity: 1; visibility: visible; }
-.back-to-top:hover { transform: translateY(-5px); background: var(--mint); }
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track { background: var(--background); }
-::-webkit-scrollbar-thumb { background: var(--line); border-radius: 5px; }
-::-webkit-scrollbar-thumb:hover { background: var(--blue); }
+/* ==========================================================================
+   Material Design 3 (M3) - Design Tokens & Base
+   ========================================================================== */
+:root {
+    /* M3 Color Tokens (Dark Theme) */
+    --md-sys-color-primary: #D0BCFF;
+    --md-sys-color-on-primary: #381E72;
+    --md-sys-color-primary-container: #4F378B;
+    --md-sys-color-on-primary-container: #EADDFF;
+    
+    --md-sys-color-secondary: #CCC2DC;
+    --md-sys-color-on-secondary: #332D41;
+    
+    --md-sys-color-background: #141218;
+    --md-sys-color-on-background: #E6E0E9;
+    --md-sys-color-surface: #141218;
+    --md-sys-color-on-surface: #E6E0E9;
+    --md-sys-color-surface-variant: #49454F;
+    --md-sys-color-on-surface-variant: #CAC4D0;
+    --md-sys-color-surface-container-low: #1D1B20;
+    --md-sys-color-surface-container: #211F26;
+    --md-sys-color-surface-container-high: #2B2930;
+    
+    --md-sys-color-outline: #938F99;
+    --md-sys-color-outline-variant: #49454F;
+    --md-sys-color-error: #F2B8B5;
+    --md-sys-color-error-container: #8C1D18;
+    
+    /* M3 Shape Tokens */
+    --md-shape-corner-small: 8px;
+    --md-shape-corner-medium: 12px;
+    --md-shape-corner-large: 16px;
+    --md-shape-corner-full: 9999px;
 
-/* Refactored: компактные отступы для FAQ */
-.faq-compact {
-    margin-top: 0;
-    padding-top: 20px;
-}
-
-/* A11y: Global focus visible styles */
-:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 4px;
-    border-radius: 4px;
-}
-
-/* Modern typography: balance heading wraps */
-h1, h2, h3, .faq-question span {
-    text-wrap: balance;
-}
-
-/* Улучшает прокрутку к якорям, оставляя отступ сверху */
-html {
-    scroll-padding-top: 20px;
-}
-
-/* Красный callout для опасностей */
-.callout-red {
-    background: rgba(242, 184, 181, 0.08);
-    border-left-color: #f2b8b5;
-}
-.callout-red strong {
-    color: #f2b8b5;
+    /* Typography */
+    font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+    color: var(--md-sys-color-on-background);
+    background-color: var(--md-sys-color-background);
 }
 
-/* Mobile Fix: Адаптив для шапки с тезисами */
-@media (max-width: 768px) {
-    .header-top-bar {
-        flex-direction: column;
-        gap: 15px;
-        align-items: center;
-    }
-    .toc-top {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-    }
-    .toc-link {
-        font-size: 0.85rem;
-        padding: 6px 12px;
-    }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--md-sys-color-primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { display: block; max-width: 100%; height: auto; }
+
+/* Container */
+.content, header, footer, .grid, main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 20px;
 }
 
-/* Typography Polish: Улучшенная читаемость статей */
-.content p, .content ul {
-    line-height: 1.75;
-    color: var(--muted);
+/* Header */
+header {
+    padding-top: 40px;
+    padding-bottom: 20px;
+    text-align: center;
+}
+header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--md-sys-color-on-background);
+}
+header p {
+    font-size: 1.1rem;
+    color: var(--md-sys-color-on-surface-variant);
+}
+
+/* M3 Buttons */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 24px;
+    background: var(--md-sys-color-secondary);
+    color: var(--md-sys-color-on-secondary);
+    border-radius: var(--md-shape-corner-full);
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+    transition: background 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+}
+.back-link:hover {
+    background: var(--md-sys-color-surface-variant);
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 40px;
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.9rem;
+}
+
+/* Main Content Typography */
+.content h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-top: 40px;
+    margin-bottom: 16px;
+    color: var(--md-sys-color-primary);
+}
+.content p {
     font-size: 1.05rem;
-    margin-bottom: 1.2rem;
-}
-.content ul {
-    padding-left: 1.5rem;
-}
-.content li {
-    margin-bottom: 0.5rem;
-}
-
-/* A11y: Явный фокус для клавиатуры */
-a:focus-visible, button:focus-visible, input:focus-visible {
-    outline: 3px solid var(--blue);
-    outline-offset: 3px;
-    border-radius: 4px;
-}
-
-@media (max-width: 480px) {
-    .back-to-top {
-        bottom: 20px;
-        right: 20px;
-        width: 40px;
-        height: 40px;
-        font-size: 20px;
-    }
-}
-
-/* Полировка карточек: плавное появление тени */
-.card {
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-}
-.card:hover {
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2), 0 0 15px rgba(110, 168, 255, 0.1);
+    color: var(--md-sys-color-on-surface-variant);
+    margin-bottom: 16px;
 }
