@@ -239,3 +239,23 @@ h1, h2, h3 { text-wrap: balance; }
     /* Кнопка Наверх не перекрывает контент */
     .back-to-top { bottom: 16px; right: 16px; }
 }
+
+/* ==========================================================================
+   Micro-interactions for Super Usability
+   ========================================================================== */
+/* Плавное нажатие на все кнопки и карточки */
+button:active, .card:active, .faq-question:active, .tab-btn:active {
+    transform: scale(0.96) !important;
+    transition: transform 0.1s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Подсветка активных элементов */
+a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+}
+
+/* Убираем синюю рамку при клике мышкой (но оставляем для клавиатуры) */
+*:focus:not(:focus-visible) {
+    outline: none;
+}
