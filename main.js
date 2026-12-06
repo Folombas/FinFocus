@@ -1,3 +1,4 @@
+'use strict';
 (function() {
 // FAQ logic optimized
 // 7. Кнопка "Наверх"
