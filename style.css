@@ -36,3 +36,12 @@ h1, h2, h3, .faq-question span {
 html {
     scroll-padding-top: 20px;
 }
+
+/* Красный callout для опасностей */
+.callout-red {
+    background: rgba(242, 184, 181, 0.08);
+    border-left-color: #f2b8b5;
+}
+.callout-red strong {
+    color: #f2b8b5;
+}
