@@ -1,16 +1,16 @@
 {
   "source": "https://www.cbr-xml-daily.ru/ (public CBR feed, no keys)",
-  "date": "2026-12-01T11:30:00+03:00",
+  "date": "2026-12-02T11:30:00+03:00",
   "usd": {
-    "value": 82.3692,
-    "prev": 82.2732
+    "value": 83.0415,
+    "prev": 82.3692
   },
   "eur": {
-    "value": 90.2519,
-    "prev": 90.2948
+    "value": 90.4654,
+    "prev": 90.2519
   },
   "cny": {
-    "value": 12.3651,
-    "prev": 12.327
+    "value": 12.4195,
+    "prev": 12.3651
   }
 }
