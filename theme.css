@@ -89,3 +89,9 @@ html, body {
 .theme-toggle-btn:hover {
     transform: scale(1.1) rotate(15deg);
 }
+
+/* Фикс для кнопки, чтобы она всегда была поверх всего и не сжималась */
+.theme-toggle-btn {
+    z-index: 99999 !important;
+    flex-shrink: 0;
+}
