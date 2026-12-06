@@ -1,16 +1,13 @@
 /* ==========================================================================
-   Material Design 3 (M3) - Design Tokens & Base
+   Material Design 3 (M3) - FinFocus
    ========================================================================== */
 :root {
-    /* M3 Color Tokens (Dark Theme) */
     --md-sys-color-primary: #D0BCFF;
     --md-sys-color-on-primary: #381E72;
     --md-sys-color-primary-container: #4F378B;
     --md-sys-color-on-primary-container: #EADDFF;
-    
     --md-sys-color-secondary: #CCC2DC;
     --md-sys-color-on-secondary: #332D41;
-    
     --md-sys-color-background: #141218;
     --md-sys-color-on-background: #E6E0E9;
     --md-sys-color-surface: #141218;
@@ -20,19 +17,13 @@
     --md-sys-color-surface-container-low: #1D1B20;
     --md-sys-color-surface-container: #211F26;
     --md-sys-color-surface-container-high: #2B2930;
-    
     --md-sys-color-outline: #938F99;
     --md-sys-color-outline-variant: #49454F;
     --md-sys-color-error: #F2B8B5;
-    --md-sys-color-error-container: #8C1D18;
-    
-    /* M3 Shape Tokens */
     --md-shape-corner-small: 8px;
     --md-shape-corner-medium: 12px;
     --md-shape-corner-large: 16px;
     --md-shape-corner-full: 9999px;
-
-    /* Typography */
     font-family: 'Roboto', system-ui, -apple-system, sans-serif;
     color: var(--md-sys-color-on-background);
     background-color: var(--md-sys-color-background);
@@ -44,91 +35,35 @@ a { color: var(--md-sys-color-primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
 img { display: block; max-width: 100%; height: auto; }
 
-/* Container */
-.content, header, footer, .grid, main {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
+.content, header, footer, .grid, main { max-width: 900px; margin: 0 auto; padding: 0 20px; }
 
-/* Header */
-header {
-    padding-top: 40px;
-    padding-bottom: 20px;
-    text-align: center;
-}
-header h1 {
-    font-size: 2.5rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-    color: var(--md-sys-color-on-background);
-}
-header p {
-    font-size: 1.1rem;
-    color: var(--md-sys-color-on-surface-variant);
-}
+header { padding-top: 40px; padding-bottom: 20px; text-align: center; }
+header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 8px; color: var(--md-sys-color-on-background); }
+header p { font-size: 1.1rem; color: var(--md-sys-color-on-surface-variant); }
 
-/* M3 Buttons */
 .back-link {
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 24px;
-    background: var(--md-sys-color-secondary);
-    color: var(--md-sys-color-on-secondary);
-    border-radius: var(--md-shape-corner-full);
-    font-weight: 600;
-    font-size: 0.9rem;
-    margin-bottom: 24px;
-    transition: background 0.2s, box-shadow 0.2s;
-    text-decoration: none;
+    display: inline-flex; align-items: center; padding: 10px 24px;
+    background: var(--md-sys-color-secondary); color: var(--md-sys-color-on-secondary);
+    border-radius: var(--md-shape-corner-full); font-weight: 600; font-size: 0.9rem;
+    margin-bottom: 24px; transition: background 0.2s, box-shadow 0.2s; text-decoration: none;
 }
-.back-link:hover {
-    background: var(--md-sys-color-surface-variant);
-    text-decoration: none;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-}
+.back-link:hover { background: var(--md-sys-color-surface-variant); text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
 
-/* Footer */
 footer {
-    text-align: center;
-    padding: 40px 20px;
-    margin-top: 40px;
+    text-align: center; padding: 40px 20px; margin-top: 40px;
     border-top: 1px solid var(--md-sys-color-outline-variant);
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: 0.9rem;
+    color: var(--md-sys-color-on-surface-variant); font-size: 0.9rem;
 }
 
-/* Main Content Typography */
-.content h2 {
-    font-size: 1.8rem;
-    font-weight: 600;
-    margin-top: 40px;
-    margin-bottom: 16px;
-    color: var(--md-sys-color-primary);
-}
-.content p {
-    font-size: 1.05rem;
-    color: var(--md-sys-color-on-surface-variant);
-    margin-bottom: 16px;
-}
+.content h2 { font-size: 1.8rem; font-weight: 600; margin-top: 40px; margin-bottom: 16px; color: var(--md-sys-color-primary); }
+.content p { font-size: 1.05rem; color: var(--md-sys-color-on-surface-variant); margin-bottom: 16px; }
 
-/* ==========================================================================
-   M3 Components
-   ========================================================================== */
-
-/* 1. Interactive Blocks (Секции) */
-.interactive-block {
-    margin-bottom: 40px;
-}
-
-/* 2. Callouts (Выделенные блоки) */
+/* M3 Components */
+.interactive-block { margin-bottom: 40px; }
 .callout {
-    background: var(--md-sys-color-surface-container);
-    border-left: 4px solid var(--md-sys-color-primary);
-    padding: 16px 24px;
-    border-radius: 0 var(--md-shape-corner-medium) var(--md-shape-corner-medium) 0;
-    margin: 24px 0;
-    color: var(--md-sys-color-on-surface);
+    background: var(--md-sys-color-surface-container); border-left: 4px solid var(--md-sys-color-primary);
+    padding: 16px 24px; border-radius: 0 var(--md-shape-corner-medium) var(--md-shape-corner-medium) 0;
+    margin: 24px 0; color: var(--md-sys-color-on-surface);
 }
 .callout strong { color: var(--md-sys-color-primary); }
 .callout-blue { border-left-color: #A8C7FA; }
@@ -138,165 +73,57 @@ footer {
 .callout-red { border-left-color: var(--md-sys-color-error); }
 .callout-red strong { color: var(--md-sys-color-error); }
 
-/* 3. Кастомный Чек-лист (M3 Checkbox) */
-.custom-checklist {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 20px;
-}
+.custom-checklist { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
 .check-item {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    padding: 16px;
-    background: var(--md-sys-color-surface-container);
-    border-radius: var(--md-shape-corner-medium);
+    display: flex; align-items: center; cursor: pointer; padding: 16px;
+    background: var(--md-sys-color-surface-container); border-radius: var(--md-shape-corner-medium);
     transition: background 0.2s;
 }
-.check-item:hover {
-    background: var(--md-sys-color-surface-container-high);
-}
-.check-item input {
-    display: none; /* Скрываем стандартный чекбокс */
-}
+.check-item:hover { background: var(--md-sys-color-surface-container-high); }
+.check-item input { display: none; }
 .check-box {
-    width: 24px;
-    height: 24px;
-    border: 2px solid var(--md-sys-color-outline);
-    border-radius: 4px;
-    margin-right: 16px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    flex-shrink: 0;
+    width: 24px; height: 24px; border: 2px solid var(--md-sys-color-outline);
+    border-radius: 4px; margin-right: 16px; display: inline-flex;
+    align-items: center; justify-content: center; transition: all 0.2s; flex-shrink: 0;
 }
-.check-item input:checked + .check-box {
-    background: var(--md-sys-color-primary);
-    border-color: var(--md-sys-color-primary);
-}
-.check-item input:checked + .check-box::after {
-    content: '✓';
-    color: var(--md-sys-color-on-primary);
-    font-weight: bold;
-    font-size: 14px;
-}
-.check-text {
-    color: var(--md-sys-color-on-surface);
-    font-size: 1.05rem;
-}
-.check-item input:checked ~ .check-text {
-    color: var(--md-sys-color-on-surface-variant);
-    text-decoration: line-through;
-}
+.check-item input:checked + .check-box { background: var(--md-sys-color-primary); border-color: var(--md-sys-color-primary); }
+.check-item input:checked + .check-box::after { content: '✓'; color: var(--md-sys-color-on-primary); font-weight: bold; font-size: 14px; }
+.check-text { color: var(--md-sys-color-on-surface); font-size: 1.05rem; }
+.check-item input:checked ~ .check-text { color: var(--md-sys-color-on-surface-variant); text-decoration: line-through; }
 
-/* 4. FAQ Аккордеон (M3 List) */
-.faq-section {
-    margin-top: 60px;
-}
-.faq-title {
-    font-size: 2rem;
-    margin-bottom: 24px;
-}
-.faq-item {
-    border-bottom: 1px solid var(--md-sys-color-outline-variant);
-}
+.faq-section { margin-top: 60px; }
+.faq-title { font-size: 2rem; margin-bottom: 24px; }
+.faq-item { border-bottom: 1px solid var(--md-sys-color-outline-variant); }
 .faq-question {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: transparent;
-    border: none;
-    padding: 20px 0;
-    text-align: left;
-    font-size: 1.1rem;
-    font-weight: 500;
-    color: var(--md-sys-color-on-surface);
-    cursor: pointer;
-    transition: color 0.2s;
+    width: 100%; display: flex; justify-content: space-between; align-items: center;
+    background: transparent; border: none; padding: 20px 0; text-align: left;
+    font-size: 1.1rem; font-weight: 500; color: var(--md-sys-color-on-surface);
+    cursor: pointer; transition: color 0.2s;
 }
 .faq-question:hover { color: var(--md-sys-color-primary); }
-
-/* Иконка плюс/минус */
-.faq-icon {
-    position: relative;
-    width: 16px;
-    height: 16px;
-    flex-shrink: 0;
-}
-.faq-icon::before, .faq-icon::after {
-    content: '';
-    position: absolute;
-    background-color: var(--md-sys-color-primary);
-    transition: transform 0.3s ease;
-}
+.faq-icon { position: relative; width: 16px; height: 16px; flex-shrink: 0; }
+.faq-icon::before, .faq-icon::after { content: ''; position: absolute; background-color: var(--md-sys-color-primary); transition: transform 0.3s ease; }
 .faq-icon::before { top: 50%; left: 0; width: 100%; height: 2px; transform: translateY(-50%); }
 .faq-icon::after { top: 0; left: 50%; width: 2px; height: 100%; transform: translateX(-50%); }
-
-/* Поворот иконки при открытии */
 .faq-item.active .faq-icon::after { transform: translateX(-50%) rotate(90deg); opacity: 0; }
 .faq-item.active .faq-icon::before { transform: translateY(-50%) rotate(180deg); }
+.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; opacity: 0; }
+.faq-item.active .faq-answer { opacity: 1; }
+.faq-answer-content { padding-bottom: 24px; color: var(--md-sys-color-on-surface-variant); font-size: 1rem; }
 
-/* Скрытый ответ */
-.faq-answer {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease, opacity 0.3s ease;
-    opacity: 0;
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; padding-bottom: 60px; }
+.card {
+    display: flex; flex-direction: column; background: var(--md-sys-color-surface-container);
+    border-radius: var(--md-shape-corner-large); padding: 24px; text-decoration: none;
+    color: inherit; transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--md-sys-color-outline-variant);
 }
-.faq-item.active .faq-answer {
-    opacity: 1;
-}
-.faq-answer-content {
-    padding-bottom: 24px;
-    color: var(--md-sys-color-on-surface-variant);
-    font-size: 1rem;
-}
+.card:hover { transform: translateY(-4px); background: var(--md-sys-color-surface-container-high); box-shadow: 0 8px 16px rgba(0,0,0,0.4); border-color: var(--md-sys-color-primary); text-decoration: none; }
+.card h2 { font-size: 1.4rem; margin: 0 0 12px 0; color: var(--md-sys-color-on-surface); }
+.card p { font-size: 0.95rem; color: var(--md-sys-color-on-surface-variant); margin: 0; line-height: 1.5; }
 
-/* Адаптив для мобильных */
 @media (max-width: 600px) {
     header h1 { font-size: 2rem; }
     .content h2 { font-size: 1.5rem; }
     .faq-question { font-size: 1rem; }
-}
-
-/* ==========================================================================
-   M3 Cards for Index Page
-   ========================================================================== */
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 20px;
-    padding-bottom: 60px;
-}
-.card {
-    display: flex;
-    flex-direction: column;
-    background: var(--md-sys-color-surface-container);
-    border-radius: var(--md-shape-corner-large);
-    padding: 24px;
-    text-decoration: none;
-    color: inherit;
-    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-    border: 1px solid var(--md-sys-color-outline-variant);
-}
-.card:hover {
-    transform: translateY(-4px);
-    background: var(--md-sys-color-surface-container-high);
-    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
-    border-color: var(--md-sys-color-primary);
-    text-decoration: none;
-}
-.card h2 {
-    font-size: 1.4rem;
-    margin: 0 0 12px 0;
-    color: var(--md-sys-color-on-surface);
-}
-.card p {
-    font-size: 0.95rem;
-    color: var(--md-sys-color-on-surface-variant);
-    margin: 0;
-    line-height: 1.5;
 }
