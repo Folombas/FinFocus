@@ -45,3 +45,22 @@ html {
 .callout-red strong {
     color: #f2b8b5;
 }
+
+/* Mobile Fix: Адаптив для шапки с тезисами */
+@media (max-width: 768px) {
+    .header-top-bar {
+        flex-direction: column;
+        gap: 15px;
+        align-items: center;
+    }
+    .toc-top {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+    .toc-link {
+        font-size: 0.85rem;
+        padding: 6px 12px;
+    }
+}
