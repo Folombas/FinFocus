@@ -11,7 +11,7 @@ function initBackToTop() {
         if (window.scrollY > 300) btn.classList.add('visible');
         else btn.classList.remove('visible');
     });
-    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    btn?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
 document.addEventListener('DOMContentLoaded', initBackToTop);
 
