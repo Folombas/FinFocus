@@ -7,6 +7,7 @@ function initBackToTop() {
     btn.innerHTML = '↑';
     btn.className = 'back-to-top';
     btn.title = 'Наверх';
+    btn.setAttribute('aria-label', 'Наверх');
     document.body.appendChild(btn);
     window.addEventListener('scroll', () => {
         if (window.scrollY > 300) btn.classList.add('visible');
