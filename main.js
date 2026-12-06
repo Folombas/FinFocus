@@ -55,3 +55,21 @@ document.addEventListener('DOMContentLoaded', () => {
         toggleBtn.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
     });
 });
+
+// 10. Обработчик клика по кнопке темы
+document.addEventListener('DOMContentLoaded', () => {
+    const toggleBtn = document.getElementById('theme-toggle');
+    if (!toggleBtn) return;
+
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    toggleBtn.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
+
+    toggleBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const newTheme = isDark ? 'light' : 'dark';
+        
+        document.documentElement.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        toggleBtn.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+    });
+});
