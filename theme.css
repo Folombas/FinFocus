@@ -184,3 +184,23 @@ button, a, .m3-btn, .faq-question, .check-item {
 @media (min-width: 840px) {
     .grid, .m3-card-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
 }
+
+/* ==========================================================================
+   M3 State Layers (hover / focus / pressed overlays)
+   ========================================================================== */
+.m3-state-layer {
+    position: relative;
+    overflow: hidden;
+}
+.m3-state-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    opacity: 0;
+    transition: opacity 0.2s var(--m3-motion-standard);
+    pointer-events: none;
+}
+.m3-state-layer:hover::after { opacity: 0.08; }
+.m3-state-layer:focus-visible::after { opacity: 0.12; }
+.m3-state-layer:active::after { opacity: 0.16; }
