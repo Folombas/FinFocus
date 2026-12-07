@@ -497,3 +497,20 @@ html, body {
 .m3-btn:active, button.back-link:active, .tab-btn:active {
     border-radius: var(--md-sys-shape-corner-medium);
 }
+
+/* ==========================================================================
+   M3 Shape — Asymmetric Card Corners
+   ========================================================================== */
+.card, .m3-card {
+    border-radius: var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-extra-small)
+                   var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-extra-small);
+    transition:
+        border-radius var(--m3-duration-default) var(--m3-spring-expressive-default-spatial),
+        transform var(--m3-duration-effects-default) var(--m3-spring-expressive-default-effects),
+        background-color var(--m3-duration-effects-default) var(--m3-spring-expressive-default-effects);
+}
+
+/* При наведении углы выравниваются в симметричную форму */
+.card:hover, .m3-card:hover {
+    border-radius: var(--md-sys-shape-corner-extra-large);
+}
