@@ -36,3 +36,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+
+// 12. Ползунок прогресса прокрутки страницы
+document.addEventListener('DOMContentLoaded', () => {
+    const progressBar = document.getElementById('scroll-progress-bar');
+    if (!progressBar) return;
+
+    function updateProgressBar() {
+        // Высота всего документа минус высота видимой области
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        
+        // Текущая прокрутка
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        
+        // Вычисляем процент (защита от деления на ноль, если страница короткая)
+        const scrolled = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+        
+        progressBar.style.width = scrolled + '%';
+    }
+
+    // Слушаем событие прокрутки
+    window.addEventListener('scroll', updateProgressBar, { passive: true });
+    
+    // Также обновляем при изменении размера окна (например, поворот телефона)
+    window.addEventListener('resize', updateProgressBar);
+    
+    // Первичный расчет при загрузке
+    updateProgressBar();
+});
