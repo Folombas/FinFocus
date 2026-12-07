@@ -91,3 +91,25 @@ h1 { font-size: 3rem; line-height: 1.1; font-weight: 500; }
 h2 { font-size: 2rem; line-height: 1.2; font-weight: 600; }
 h3 { font-size: 1.5rem; line-height: 1.3; font-weight: 600; }
 p, li { font-size: 1rem; line-height: 1.6; }
+
+/* ==========================================================================
+   M3 Buttons — 5 levels of emphasis
+   ========================================================================== */
+.m3-btn { padding: 10px 24px; border-radius: var(--md-shape-corner-full); font-weight: 500; font-size: 0.875rem; letter-spacing: 0.02em; cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s, transform 0.1s; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.m3-btn:active { transform: scale(0.97); }
+
+/* Filled — максимальный акцент */
+.m3-btn-filled { background-color: var(--md-sys-color-primary); color: var(--md-sys-color-on-primary); }
+.m3-btn-filled:hover { background-color: var(--md-sys-color-primary-container); color: var(--md-sys-color-on-primary-container); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+
+/* Filled Tonal — средний акцент */
+.m3-btn-tonal { background-color: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
+.m3-btn-tonal:hover { background-color: var(--md-sys-color-surface-container-high); }
+
+/* Outlined — вторичное действие */
+.m3-btn-outlined { background-color: transparent; color: var(--md-sys-color-primary); border: 1px solid var(--md-sys-color-outline); }
+.m3-btn-outlined:hover { background-color: var(--md-sys-color-surface-container-low); }
+
+/* Text — минимальный акцент */
+.m3-btn-text { background-color: transparent; color: var(--md-sys-color-primary); padding: 10px 12px; }
+.m3-btn-text:hover { background-color: var(--md-sys-color-surface-container-low); }
