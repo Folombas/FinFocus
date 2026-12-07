@@ -165,3 +165,22 @@ button, a, .m3-btn, .faq-question, .check-item {
 .m3-expressive {
     transition-timing-function: var(--m3-motion-expressive);
 }
+
+/* ==========================================================================
+   M3 Adaptive Layout
+   ========================================================================== */
+.content, .grid, main {
+    width: min(100% - 32px, 1200px);
+    margin-inline: auto;
+}
+@media (max-width: 599px) {
+    .grid, .m3-card-grid { grid-template-columns: 1fr; gap: 16px; }
+    h1 { font-size: 2.25rem; }
+    h2 { font-size: 1.75rem; }
+}
+@media (min-width: 600px) and (max-width: 839px) {
+    .grid, .m3-card-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+}
+@media (min-width: 840px) {
+    .grid, .m3-card-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+}
