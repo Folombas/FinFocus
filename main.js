@@ -86,3 +86,32 @@ document.addEventListener('DOMContentLoaded', () => {
         progressBar.style.width = scrolled + '%';
     });
 });
+
+// 13. Управление боковым меню (Drawer) и прогресс-баром
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Боковое меню ---
+    const hamburgerBtn = document.querySelector('.hamburger, #hamburger, .menu-btn'); // Ищем кнопку-бургер
+    const sidebar = document.querySelector('.sidebar, #sidebar');
+    const overlay = document.querySelector('.sidebar-overlay');
+    const closeBtn = document.querySelector('.sidebar-close');
+
+    function toggleMenu() {
+        if (sidebar) sidebar.classList.toggle('open');
+        if (overlay) overlay.classList.toggle('active');
+    }
+
+    if (hamburgerBtn) hamburgerBtn.addEventListener('click', toggleMenu);
+    if (closeBtn) closeBtn.addEventListener('click', toggleMenu);
+    if (overlay) overlay.addEventListener('click', toggleMenu);
+
+    // --- Ползунок прогресса ---
+    const progressBar = document.getElementById('scroll-progress-bar');
+    if (progressBar) {
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            progressBar.style.width = scrolled + '%';
+        }, { passive: true });
+    }
+});
