@@ -325,3 +325,22 @@ button:active, .m3-btn:active, .card:active, .faq-question:active {
         transform var(--m3-duration-default) var(--m3-spring-expressive-default-spatial),
         opacity var(--m3-duration-effects-default) var(--m3-spring-expressive-default-effects);
 }
+
+/* ==========================================================================
+   M3 Motion — Spring Theme Transition & Reduced Motion
+   ========================================================================== */
+html, body {
+    transition:
+        background-color var(--m3-duration-default) var(--m3-spring-expressive-default-effects),
+        color var(--m3-duration-default) var(--m3-spring-expressive-default-effects);
+}
+
+/* Уважение к системным настройкам доступности */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
