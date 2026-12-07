@@ -151,3 +151,17 @@ button, a, .m3-btn, .faq-question, .check-item {
 /* Контраст: проверяем, что текст на primary-container читается */
 .m3-btn-filled { color: var(--md-sys-color-on-primary); }
 .m3-btn-tonal { color: var(--md-sys-color-on-secondary-container); }
+
+/* ==========================================================================
+   M3 Motion — spring-like easing
+   ========================================================================== */
+:root {
+    --m3-motion-standard: cubic-bezier(0.2, 0.0, 0, 1.0);
+    --m3-motion-expressive: cubic-bezier(0.05, 0.7, 0.1, 1.0);
+}
+.card, .m3-card, button, .m3-btn {
+    transition-timing-function: var(--m3-motion-standard);
+}
+.m3-expressive {
+    transition-timing-function: var(--m3-motion-expressive);
+}
