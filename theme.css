@@ -534,3 +534,24 @@ html, body {
 .faq-answer-content {
     border-radius: 0 var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large);
 }
+
+/* ==========================================================================
+   M3 Shape — State Shape Morphing for Inputs and Toggles
+   ========================================================================== */
+input[type="range"]::-webkit-slider-thumb {
+    border-radius: var(--md-sys-shape-corner-full);
+    transition: border-radius var(--m3-duration-effects-fast) var(--m3-spring-expressive-fast-effects);
+}
+
+input[type="range"]:active::-webkit-slider-thumb {
+    border-radius: var(--md-sys-shape-corner-small);
+}
+
+.check-box {
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    transition: border-radius var(--m3-duration-effects-fast) var(--m3-spring-expressive-fast-effects);
+}
+
+.check-item input:checked + .check-box {
+    border-radius: var(--md-sys-shape-corner-full);
+}
