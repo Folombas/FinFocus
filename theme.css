@@ -246,3 +246,21 @@ button, a, .m3-btn, .faq-question, .check-item {
     --m3-duration-effects-default: 200ms;
     --m3-duration-effects-slow: 300ms;
 }
+
+/* ==========================================================================
+   M3 Motion — Tactile Press Feedback (Spring)
+   ========================================================================== */
+button, .m3-btn, .card, .faq-question {
+    transition:
+        transform var(--m3-duration-effects-fast) var(--m3-spring-expressive-fast-effects),
+        background-color var(--m3-duration-effects-default) var(--m3-spring-expressive-default-effects),
+        box-shadow var(--m3-duration-effects-default) var(--m3-spring-expressive-default-effects);
+}
+
+button:active, .m3-btn:active, .card:active, .faq-question:active {
+    transform: scale(0.94);
+    /* Пружина при отпускании возвращает элемент с лёгким отскоком */
+    transition:
+        transform var(--m3-duration-fast) var(--m3-spring-expressive-fast-spatial),
+        background-color var(--m3-duration-effects-fast) var(--m3-spring-expressive-fast-effects);
+}
