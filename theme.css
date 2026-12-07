@@ -514,3 +514,23 @@ html, body {
 .card:hover, .m3-card:hover {
     border-radius: var(--md-sys-shape-corner-extra-large);
 }
+
+/* ==========================================================================
+   M3 Shape — Expressive Shapes for Decorative Elements
+   ========================================================================== */
+.theme-toggle-btn, .back-to-top {
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    transition:
+        border-radius var(--m3-duration-slow) var(--m3-spring-expressive-slow-spatial),
+        transform var(--m3-duration-effects-default) var(--m3-spring-expressive-default-effects);
+}
+
+/* При наведении кнопка становится почти круглой (full) */
+.theme-toggle-btn:hover, .back-to-top:hover {
+    border-radius: var(--md-sys-shape-corner-full);
+}
+
+/* Аккордеон FAQ: асимметричные углы для контента */
+.faq-answer-content {
+    border-radius: 0 var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large) var(--md-sys-shape-corner-large);
+}
