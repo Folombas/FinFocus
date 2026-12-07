@@ -555,3 +555,27 @@ input[type="range"]:active::-webkit-slider-thumb {
 .check-item input:checked + .check-box {
     border-radius: var(--md-sys-shape-corner-full);
 }
+
+/* ==========================================================================
+   M3 Shape — Tension: Sharp corners for emphasis
+   ========================================================================== */
+.callout {
+    border-radius: 0 var(--md-sys-shape-corner-medium) var(--md-sys-shape-corner-medium) 0;
+    transition: border-radius var(--m3-duration-default) var(--m3-spring-expressive-default-spatial);
+}
+
+.callout:hover {
+    border-radius: var(--md-sys-shape-corner-extra-large);
+}
+
+/* Контрастная форма для заголовков-акцентов */
+h1 {
+    border-radius: var(--md-sys-shape-corner-small);
+    padding: 4px 8px;
+    display: inline-block;
+    transition: border-radius var(--m3-duration-slow) var(--m3-spring-expressive-slow-spatial);
+}
+
+h1:hover {
+    border-radius: var(--md-sys-shape-corner-extra-extra-large);
+}
