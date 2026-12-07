@@ -476,3 +476,24 @@ html, body {
     --md-sys-shape-corner-extra-extra-large: 48px; /* M3 Expressive */
     --md-sys-shape-corner-full: 9999px;
 }
+
+/* ==========================================================================
+   M3 Shape — Button Shape Morphing on Hover
+   ========================================================================== */
+.m3-btn, button.back-link, .tab-btn {
+    border-radius: var(--md-sys-shape-corner-full);
+    transition:
+        border-radius var(--m3-duration-default) var(--m3-spring-expressive-default-spatial),
+        background-color var(--m3-duration-effects-default) var(--m3-spring-expressive-default-effects),
+        transform var(--m3-duration-effects-fast) var(--m3-spring-expressive-fast-effects);
+}
+
+/* При наведении кнопка "сжимается" из пилюли в более прямоугольную форму */
+.m3-btn:hover, button.back-link:hover, .tab-btn:hover {
+    border-radius: var(--md-sys-shape-corner-large);
+}
+
+/* При нажатии — ещё более прямоугольная (tension) */
+.m3-btn:active, button.back-link:active, .tab-btn:active {
+    border-radius: var(--md-sys-shape-corner-medium);
+}
