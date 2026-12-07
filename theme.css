@@ -1,89 +1,78 @@
 /* ==========================================================================
-   Material Design 3 - Light/Dark Themes & Progress Bar
+   Material Design 3 — Color Roles & Tokens (Dark / Light)
    ========================================================================== */
-
-/* По умолчанию (Темная тема) */
 :root, [data-theme="dark"] {
-    --bg-color: #141218;
-    --text-color: #E6E0E9;
-    --surface-color: #211F26;
-    --primary-color: #D0BCFF;
-    --outline-color: #49454F;
+    /* Primary */
+    --md-sys-color-primary: #D0BCFF;
+    --md-sys-color-on-primary: #381E72;
+    --md-sys-color-primary-container: #4F378B;
+    --md-sys-color-on-primary-container: #EADDFF;
+
+    /* Secondary */
+    --md-sys-color-secondary: #CCC2DC;
+    --md-sys-color-on-secondary: #332D41;
+    --md-sys-color-secondary-container: #4A4458;
+    --md-sys-color-on-secondary-container: #E8DEF8;
+
+    /* Tertiary */
+    --md-sys-color-tertiary: #EFB8C8;
+    --md-sys-color-on-tertiary: #492532;
+    --md-sys-color-tertiary-container: #633B48;
+    --md-sys-color-on-tertiary-container: #FFD8E4;
+
+    /* Surfaces */
+    --md-sys-color-background: #141218;
+    --md-sys-color-on-background: #E6E0E9;
+    --md-sys-color-surface: #141218;
+    --md-sys-color-on-surface: #E6E0E9;
+    --md-sys-color-surface-variant: #49454F;
+    --md-sys-color-on-surface-variant: #CAC4D0;
+    --md-sys-color-surface-container-lowest: #0F0D13;
+    --md-sys-color-surface-container-low: #1D1B20;
+    --md-sys-color-surface-container: #211F26;
+    --md-sys-color-surface-container-high: #2B2930;
+    --md-sys-color-surface-container-highest: #36343B;
+
+    /* Outline & Error */
+    --md-sys-color-outline: #938F99;
+    --md-sys-color-outline-variant: #49454F;
+    --md-sys-color-error: #F2B8B5;
+    --md-sys-color-error-container: #8C1D18;
 }
 
-/* Светлая тема */
 [data-theme="light"] {
-    --bg-color: #FEF7FF;
-    --text-color: #1D1B20;
-    --surface-color: #F3EDF7;
-    --primary-color: #6750A4;
-    --outline-color: #CAC4D0;
+    --md-sys-color-primary: #6750A4;
+    --md-sys-color-on-primary: #FFFFFF;
+    --md-sys-color-primary-container: #EADDFF;
+    --md-sys-color-on-primary-container: #21005D;
+    --md-sys-color-secondary: #625B71;
+    --md-sys-color-on-secondary: #FFFFFF;
+    --md-sys-color-secondary-container: #E8DEF8;
+    --md-sys-color-on-secondary-container: #1D192B;
+    --md-sys-color-tertiary: #7D5260;
+    --md-sys-color-on-tertiary: #FFFFFF;
+    --md-sys-color-tertiary-container: #FFD8E4;
+    --md-sys-color-on-tertiary-container: #31111D;
+    --md-sys-color-background: #FEF7FF;
+    --md-sys-color-on-background: #1D1B20;
+    --md-sys-color-surface: #FEF7FF;
+    --md-sys-color-on-surface: #1D1B20;
+    --md-sys-color-surface-variant: #E7E0EC;
+    --md-sys-color-on-surface-variant: #49454F;
+    --md-sys-color-surface-container-lowest: #FFFFFF;
+    --md-sys-color-surface-container-low: #F7F2FA;
+    --md-sys-color-surface-container: #F3EDF7;
+    --md-sys-color-surface-container-high: #ECE6F0;
+    --md-sys-color-surface-container-highest: #E6E0E9;
+    --md-sys-color-outline: #79747E;
+    --md-sys-color-outline-variant: #CAC4D0;
+    --md-sys-color-error: #B3261E;
+    --md-sys-color-error-container: #F9DEDC;
 }
 
-/* Принудительное применение цветов */
-html, body {
-    background-color: var(--bg-color) !important;
-    color: var(--text-color) !important;
+/* Применяем токены к базовым элементам */
+body {
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-background);
     transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* Кнопка переключения темы */
-.theme-toggle-btn {
-    position: fixed;
-    top: 20px;
-    right: 20px;
-    z-index: 9999;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--surface-color);
-    color: var(--text-color);
-    border: 2px solid var(--outline-color);
-    font-size: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    transition: transform 0.2s, background-color 0.2s;
-}
-.theme-toggle-btn:hover {
-    transform: scale(1.1) rotate(15deg);
-}
-
-/* Неоновая полоса прогресса */
-#scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 0%;
-    height: 4px;
-    background: linear-gradient(90deg, var(--primary-color), #FF8A65);
-    z-index: 10000;
-    transition: width 0.1s ease-out;
-    box-shadow: 0 0 10px var(--primary-color);
-}
-
-/* ==========================================================================
-   Scroll Progress Bar (M3 Style)
-   ========================================================================== */
-#scroll-progress-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px; /* Толщина ползунка */
-    background: transparent;
-    z-index: 10000; /* Поверх всего, включая шапку */
-    pointer-events: none; /* Чтобы не мешал кликам */
-}
-
-#scroll-progress-bar {
-    width: 0%;
-    height: 100%;
-    /* Градиент в стиле M3: от основного цвета к акцентному */
-    background: linear-gradient(90deg, var(--md-sys-color-primary), #D0BCFF, #FF8A65);
-    box-shadow: 0 0 10px var(--md-sys-color-primary);
-    transition: width 0.1s ease-out;
-    will-change: width;
 }
