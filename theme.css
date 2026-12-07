@@ -300,3 +300,28 @@ button:active, .m3-btn:active, .card:active, .faq-question:active {
 .card:nth-child(9) { animation-delay: 480ms; }
 .card:nth-child(10) { animation-delay: 540ms; }
 .card:nth-child(n+11) { animation-delay: 600ms; }
+
+/* ==========================================================================
+   M3 Motion — Spring FAQ Accordion Expansion
+   ========================================================================== */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+        max-height var(--m3-duration-default) var(--m3-spring-expressive-default-spatial),
+        opacity var(--m3-duration-effects-default) var(--m3-spring-expressive-default-effects);
+}
+
+.faq-item.active .faq-answer {
+    max-height: 500px; /* достаточно для любого ответа */
+    opacity: 1;
+}
+
+/* Пружинный поворот иконки */
+.faq-icon::before,
+.faq-icon::after {
+    transition:
+        transform var(--m3-duration-default) var(--m3-spring-expressive-default-spatial),
+        opacity var(--m3-duration-effects-default) var(--m3-spring-expressive-default-effects);
+}
