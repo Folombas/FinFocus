@@ -133,3 +133,21 @@ p, li { font-size: 1rem; line-height: 1.6; }
     background-color: var(--md-sys-color-surface-container-low);
     box-shadow: 0 1px 4px rgba(0,0,0,0.15);
 }
+
+/* ==========================================================================
+   M3 Accessibility — contrast & touch targets
+   ========================================================================== */
+/* Убеждаемся, что интерактивные элементы не меньше 48x48 */
+button, a, .m3-btn, .faq-question, .check-item {
+    min-width: 48px;
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+/* Отключаем синюю рамку мыши, но оставляем для клавиатуры */
+*:focus:not(:focus-visible) { outline: none; }
+:focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; }
+/* Контраст: проверяем, что текст на primary-container читается */
+.m3-btn-filled { color: var(--md-sys-color-on-primary); }
+.m3-btn-tonal { color: var(--md-sys-color-on-secondary-container); }
