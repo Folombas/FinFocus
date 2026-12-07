@@ -439,3 +439,24 @@ html, body {
     background-color: var(--md-sys-color-secondary-container);
     color: var(--md-sys-color-on-secondary-container);
 }
+
+/* ==========================================================================
+   FIX: Scroll Progress Bar must be above everything
+   ========================================================================== */
+#scroll-progress-container {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 4px !important;
+    z-index: 10000 !important; /* Выше шапки и меню */
+    pointer-events: none;
+}
+
+#scroll-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--md-sys-color-primary), #FF8A65);
+    width: 0%;
+    box-shadow: 0 0 8px var(--md-sys-color-primary);
+    transition: width 0.1s ease-out;
+}
