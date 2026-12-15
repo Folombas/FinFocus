@@ -53,3 +53,9 @@
     right: 14px;
   }
 }
+
+/* Снежинки в светлой теме — голубые, чтобы были видны */
+[data-theme="light"] .snowflake {
+  color: #6ea8ff;
+  text-shadow: 0 0 4px rgba(110, 168, 255, 0.5);
+}
