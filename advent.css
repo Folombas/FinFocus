@@ -1,0 +1,108 @@
+.advent-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+  margin: 24px 0;
+}
+.advent-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  border-radius: 12px;
+  border: 1px solid var(--md-sys-color-outline-variant, #334155);
+  background: var(--md-sys-color-surface-container, #211f26);
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  position: relative;
+}
+.advent-day:hover {
+  transform: translateY(-2px);
+  border-color: var(--md-sys-color-primary, #6ea8ff);
+}
+.advent-day.opened {
+  background: var(--md-sys-color-primary-container, #4f378b);
+  border-color: var(--md-sys-color-primary, #6ea8ff);
+}
+.advent-day.opened::after {
+  content: '✓';
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+.advent-progress {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 16px 0;
+  font-size: 0.95rem;
+}
+.advent-reset {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--md-sys-color-outline-variant, #334155);
+  background: transparent;
+  color: var(--md-sys-color-on-surface, #e6e0e9);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+.advent-reset:hover {
+  border-color: var(--md-sys-color-primary, #6ea8ff);
+  background: var(--md-sys-color-surface-container-high, #2b2930);
+}
+
+.advent-modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 10001;
+  padding: 16px;
+}
+.advent-modal.open { display: flex; }
+.advent-modal-content {
+  position: relative;
+  max-width: 420px;
+  width: 100%;
+  background: var(--md-sys-color-surface-container-high, #2b2930);
+  border-radius: 16px;
+  padding: 28px 24px;
+  border: 1px solid var(--md-sys-color-outline-variant, #334155);
+  text-align: center;
+}
+.advent-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: var(--md-sys-color-on-surface-variant, #cac4d0);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+.advent-modal-day {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--md-sys-color-primary, #6ea8ff);
+  margin-bottom: 12px;
+}
+.advent-modal-text {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .advent-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .advent-day { font-size: 1rem; }
+}
