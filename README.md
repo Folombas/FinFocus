@@ -64,3 +64,7 @@
 ### Калькулятор Нового года
 - `newyear-calculator.html` — ползунки «Подарки / Стол / Развлечения» → итог и вердикт относительно дохода.
 - `newyear-calculator.css` и `newyear-calculator.js` — отдельные стили и логика.
+
+### Калькулятор Нового года
+- `newyear-calculator.html` — ползунки «Подарки / Стол / Развлечения» → итог и вердикт относительно дохода.
+- `newyear-calculator.css` и `newyear-calculator.js` — отдельные стили и логика.
