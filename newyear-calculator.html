@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Калькулятор «Стоимость Нового года» — FinFocus</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="newyear.css">
+  <link rel="stylesheet" href="snow-toggle.css">
+  <link rel="stylesheet" href="newyear-calculator.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="back-link">← На главную</a>
+    <h1>🎄 Калькулятор «Стоимость Нового года»</h1>
+    <p>Посчитай стол, подарки и развлечения — и узнай, не съест ли праздник весь бюджет.</p>
+  </header>
+
+  <main class="content">
+    <section class="interactive-block">
+      <h2>Ваш праздничный бюджет</h2>
+      <div class="nyc-grid">
+        <label class="nyc-row">
+          <span>🎁 Подарки</span>
+          <input type="range" id="gifts" min="0" max="30000" step="500" value="5000">
+          <output id="giftsOut">5 000 ₽</output>
+        </label>
+        <label class="nyc-row">
+          <span>🍽️ Праздничный стол</span>
+          <input type="range" id="table" min="0" max="30000" step="500" value="4000">
+          <output id="tableOut">4 000 ₽</output>
+        </label>
+        <label class="nyc-row">
+          <span>🎉 Развлечения</span>
+          <input type="range" id="fun" min="0" max="20000" step="500" value="2000">
+          <output id="funOut">2 000 ₽</output>
+        </label>
+      </div>
+    </section>
+
+    <section class="interactive-block">
+      <h2>Итог</h2>
+      <div class="nyc-total">
+        <span>Всего на Новый год:</span>
+        <strong id="totalOut">11 000 ₽</strong>
+      </div>
+      <div class="nyc-total nyc-total--income">
+        <span>Ваш доход в месяц:</span>
+        <strong id="incomeOut">—</strong>
+      </div>
+      <div id="verdict" class="callout"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>FinFocus © <span id="year"></span> — проект о деньгах для людей, а не для инвесторов.</p>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="theme.js"></script>
+  <script src="newyear.js"></script>
+  <script src="snow-toggle.js?v=1"></script>
+  <script src="newyear-calculator.js"></script>
+</body>
+</html>
