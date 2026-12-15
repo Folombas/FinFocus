@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var REC_KEY = 'finfocus-search-recents';
 
     /** @type {Array<{title: string, emoji: string, url: string, description: string, keywords: string}>} */
-    var index = [];
+    var index = [{ title: "Адвент-календарь FinFocus", url: "/FinFocus/advent.html", description: "31 финансовый совет к Новому году", content: "адвент календарь новый год советы бюджет" },];
 
     function recents() {
         try {
