@@ -1,4 +1,5 @@
-.parland {
+/* Гирлянда */
+.garland {
   position: fixed;
   top: 0;
   left: 0;
@@ -35,9 +36,71 @@
 .garland .bulb:nth-child(2n) { background: #4dff4d; box-shadow: 0 0 12px #4dff4d; animation-delay: 0.3s; }
 .garland .bulb:nth-child(3n) { background: #4d4dff; box-shadow: 0 0 12px #4d4dff; animation-delay: 0.6s; }
 .garland .bulb:nth-child(4n) { background: #ffd700; box-shadow: 0 0 12px #ffd700; animation-delay: 0.9s; }
-@keyframes twinkle { from { opacity: 1; } to { opacity: 0.5; } }
-.snowflake { position: fixed; top: -10px; color: #fff; pointer-events: none; z-index: 9998; animation: fall linear infinite; }
-@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
-.dome { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; pointer-events: none; z-index: 9998; overflow: hidden; }
-.xmas-tree { position: relative; display: inline-block; width: 0; height: 0; border-left: 30px solid transparent; border-right: 30px solid transparent; border-bottom: 50px solid #2e8b22; margin: 20px auto; }
-.slirtman { position: fixed; bottom: 20px; right: 20px; z-index: 9999; pointer-events: none; font-size: 40px; }
+@keyframes twinkle {
+  from { opacity: 1; }
+  to { opacity: 0.5; }
+}
+
+/* Снежинки */
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: #fff;
+  pointer-events: none;
+  z-index: 9998;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(360deg); }
+}
+
+/* Ёлка */
+.xmas-tree {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-left: 30px solid transparent;
+  border-right: 30px solid transparent;
+  border-bottom: 50px solid #2e8b22;
+  position: relative;
+  margin: 20px auto;
+}
+.xmas-tree::before {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 40px solid #228b22;
+}
+.xmas-tree::after {
+  content: '';
+  position: absolute;
+  top: -30px;
+  left: -10px;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-bottom: 20px solid #1e6b1e;
+}
+.xmas-tree .star {
+  position: absolute;
+  top: -45px;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  background: gold;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* Снеговик */
+.snowman {
+  font-size: 3em;
+  text-align: center;
+  margin: 20px 0;
+}
+
+/* Отступ для body */
+body {
+  padding-top: 60px;
+}
