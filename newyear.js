@@ -26,7 +26,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const isHome = window.location.pathname === '/FinFocus/' || window.location.pathname === '/FinFocus/index.html';
   if (isHome) {
     const main = document.querySelector('main') || document.body;
-
     const tree = document.createElement('div');
     tree.className = 'xmas-tree';
     const star = document.createElement('div');
