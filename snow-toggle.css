@@ -1,0 +1,55 @@
+#snow-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  overflow: hidden;
+}
+.snowflake {
+  opacity: 0 !important;
+  transition: opacity 0.6s ease;
+}
+#snow-container.active .snowflake {
+  opacity: var(--target-opacity, 0.6) !important;
+}
+.snow-toggle {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 10000;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--md-sys-color-outline-variant, #334155);
+  background: var(--md-sys-color-surface-container-high, #211f26);
+  color: var(--md-sys-color-on-surface, #e6e0e9);
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+.snow-toggle:hover {
+  transform: scale(1.1);
+  border-color: var(--md-sys-color-primary, #6ea8ff);
+}
+.snow-toggle.on {
+  border-color: var(--md-sys-color-primary, #6ea8ff);
+  box-shadow: 0 0 16px rgba(110, 168, 255, 0.5);
+}
+.snow-toggle:active {
+  transform: scale(0.95);
+}
+@media (max-width: 600px) {
+  .snow-toggle {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    top: 70px;
+    right: 14px;
+  }
+}
