@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Адвент-календарь FinFocus</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="newyear.css">
+  <link rel="stylesheet" href="snow-toggle.css">
+  <link rel="stylesheet" href="advent.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="back-link">← На главную</a>
+    <h1>🎄 Адвент-календарь FinFocus</h1>
+    <p>31 день — 31 финансовый совет. Открывай окошки и готовься к Новому году с умом.</p>
+  </header>
+
+  <main class="content">
+    <div id="advent-grid" class="advent-grid"></div>
+    <div class="advent-progress">
+      <span id="advent-progress-text">Открыто: 0 из 31</span>
+      <button id="advent-reset" class="advent-reset">Сбросить прогресс</button>
+    </div>
+  </main>
+
+  <div id="advent-modal" class="advent-modal">
+    <div class="advent-modal-content">
+      <button id="advent-modal-close" class="advent-modal-close" aria-label="Закрыть">✕</button>
+      <div id="advent-modal-day" class="advent-modal-day"></div>
+      <p id="advent-modal-text" class="advent-modal-text"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>FinFocus © <span id="year"></span> — проект о деньгах для людей, а не для инвесторов.</p>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="theme.js"></script>
+  <script src="newyear.js"></script>
+  <script src="snow-toggle.js?v=2"></script>
+  <script src="advent.js"></script>
+</body>
+</html>
