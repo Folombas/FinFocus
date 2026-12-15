@@ -21,4 +21,22 @@ document.addEventListener('DOMContentLoaded', () => {
     snowflake.style.animationDelay = Math.random() * 5 + 's';
     document.body.appendChild(snowflake);
   }
+
+  // 3. Ёлка и снеговик на главной
+  const isHome = window.location.pathname === '/FinFocus/' || window.location.pathname === '/FinFocus/index.html';
+  if (isHome) {
+    const main = document.querySelector('main') || document.body;
+
+    const tree = document.createElement('div');
+    tree.className = 'xmas-tree';
+    const star = document.createElement('div');
+    star.className = 'star';
+    tree.appendChild(star);
+    main.prepend(tree);
+
+    const snowman = document.createElement('div');
+    snowman.className = 'snowman';
+    snowman.textContent = '☃️';
+    main.prepend(snowman);
+  }
 });
